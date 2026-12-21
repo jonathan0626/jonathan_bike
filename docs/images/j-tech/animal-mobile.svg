@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="402" height="348" viewBox="0 0 134 116">
+<title>Wildlife — Capture animals</title>
+<defs>
+<linearGradient id="ink" x2=".96" y2="1">
+<stop stop-color="#172d49"/><stop offset="1" stop-color="#0b1629"/>
+</linearGradient>
+<linearGradient id="line" x2=".8" y2="1">
+<stop stop-color="#FFBE78" stop-opacity=".6"/><stop offset=".57" stop-color="#436387" stop-opacity=".83"/><stop offset="1" stop-color="#2a4466"/>
+</linearGradient>
+<linearGradient id="glass" x1=".18" x2=".8" y2="1">
+<stop stop-color="#FFBE78" stop-opacity=".88"/><stop offset=".6" stop-color="#FFBE78" stop-opacity=".4"/><stop offset="1" stop-color="#FFBE78" stop-opacity=".08"/>
+</linearGradient>
+<linearGradient id="edge" x2=".75" y2=".9">
+<stop stop-color="#fff"/><stop offset=".85" stop-color="#FFBE78"/>
+</linearGradient>
+<radialGradient id="halo">
+<stop stop-color="#FFBE78" stop-opacity=".21"/><stop offset="1" stop-color="#FFBE78" stop-opacity="0"/>
+</radialGradient>
+</defs><rect x="4.8" y="4.8" width="124.4" height="106.4" rx="15" fill="url(#ink)" stroke="url(#line)" stroke-width="1.35"/><ellipse cx="67.0" cy="47" rx="44" ry="39" fill="url(#halo)"/><g transform="translate(41.72 18.72) scale(0.79)" color="#FFBE78" stroke-linecap="round" stroke-linejoin="round"><path d="M32 27C22 27 21 37 14 42C5 51 16 61 26 56Q32 53 38 56C48 61 59 51 50 42C43 37 42 27 32 27Z" fill="url(#glass)" stroke="currentColor" stroke-width="2.5"/><ellipse transform="translate(10 27) rotate(-24)" rx="5.4" ry="8" fill="url(#glass)" stroke="currentColor" stroke-width="2.4"/><ellipse transform="translate(24 15) rotate(-11)" rx="5.4" ry="8" fill="url(#glass)" stroke="currentColor" stroke-width="2.4"/><ellipse transform="translate(40 15) rotate(11)" rx="5.4" ry="8" fill="url(#glass)" stroke="currentColor" stroke-width="2.4"/><ellipse transform="translate(54 27) rotate(24)" rx="5.4" ry="8" fill="url(#glass)" stroke="currentColor" stroke-width="2.4"/><path d="M23 39Q27 30 33 31" fill="none" stroke="#effaff" stroke-width="2"/></g><path transform="translate(105 17) scale(0.78125)" d="M2 14 14 2M3 2H14V13" fill="none" stroke="#FFBE78" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/><path fill="#f5f9ff" transform="translate(30.700 94) scale(0.0200000 -0.0200000)" d="M228 0 37 710H184L310 193L438 710H564L692 193L817 710H965L774 0H621L501 472L381 0ZM1043 0V535H1181V0ZM1041 604V720H1184V604ZM1424 0Q1362 0 1326 31Q1290 63 1290 132V710H1428V147Q1428 125 1439 115Q1450 105 1469 105H1507V0ZM1758 -12Q1690 -12 1640 22Q1591 56 1564 119Q1537 182 1537 267Q1537 353 1564 416Q1591 478 1641 513Q1691 547 1758 547Q1814 547 1856 524Q1898 500 1920 459V710H2058V0H1926L1923 79Q1901 36 1857 12Q1814 -12 1758 -12ZM1801 97Q1839 97 1866 116Q1892 136 1906 174Q1920 212 1920 267Q1920 324 1906 361Q1892 399 1866 419Q1839 438 1801 438Q1745 438 1712 392Q1680 347 1680 267Q1680 190 1713 143Q1746 97 1801 97ZM2301 0Q2239 0 2203 31Q2167 63 2167 132V710H2305V147Q2305 125 2316 115Q2327 105 2346 105H2384V0ZM2444 0V535H2582V0ZM2442 604V720H2585V604ZM2748 0V549Q2748 625 2790 667Q2831 710 2918 710H3027V605H2946Q2915 605 2901 589Q2887 573 2887 543V0ZM2671 430V535H3020V430ZM3337 -12Q3256 -12 3196 22Q3136 57 3104 120Q3071 183 3071 267Q3071 352 3104 414Q3136 477 3196 512Q3255 547 3335 547Q3412 547 3471 512Q3529 478 3560 414Q3592 349 3592 259V230H3214Q3218 162 3251 129Q3284 95 3339 95Q3379 95 3406 113Q3434 131 3445 165L3585 157Q3563 78 3497 33Q3431 -12 3337 -12ZM3214 318H3450Q3447 381 3415 411Q3384 441 3335 441Q3285 441 3253 410Q3221 378 3214 318Z"/></svg>

@@ -76,3 +76,8 @@ node --test tests/nui.test.cjs
 ```
 
 The tests use simulated FiveM events and a local UI harness. On a test server, check cancellation, a normal recall, loss of the driver seat and a restricted zone. Set a test bike's durability to 5, complete a ride and verify a single item deduction under each inventory mode.
+
+<p align="center">
+  <a href="https://github.com/jonathan0626#fivem-scripts"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/all-mobile.svg"><img width="100%" src="./docs/images/j-tech/all.svg" alt="J-Tech Scripts — All 12 FiveM scripts"></picture></a><br>
+  <a href="https://github.com/jonathan0626/jonathan_blips"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/blips-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/blips.svg" alt="Map Blips — GPS waypoints"></picture></a><a href="https://github.com/jonathan0626/jonathan_tp"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/tp-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/tp.svg" alt="Transit Gates — Routes and access"></picture></a><a href="https://github.com/jonathan0626/jonathan_animal"><picture><source media="(max-width: 720px)" srcset="./docs/images/j-tech/animal-mobile.svg"><img width="33.33%" src="./docs/images/j-tech/animal.svg" alt="Wildlife — Capture animals"></picture></a>
+</p>
