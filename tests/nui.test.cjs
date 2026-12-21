@@ -86,6 +86,45 @@ test("picker restores focus and synchronizes presets, color input and custom hex
   assert.equal(nodes.paint.style["--tone"], "#ff7f10");
 });
 
+test("ready replay keeps the paint draft and cannot resubmit the same session", async () => {
+  const { calls, nodes, open, color, confirm, escape } = await fixture();
+  open(10);
+  color("#62abf0");
+  open(10); // The Lua ready callback can repeat the original open message.
+  assert.equal(nodes.custom.value, "#62abf0");
+  confirm();
+  open(10);
+  confirm();
+  escape();
+  assert.equal(calls.length, 1);
+  assert.deepEqual(calls[0].body, { session: 10, r: 98, g: 171, b: 240 });
+  calls[0].reply();
+  await flush();
+  assert.ok(nodes.paint.hidden);
+});
+
+test("paint controls wait for an acknowledgement and recover on failure or replacement", async () => {
+  const { calls, nodes, open, color, confirm, send } = await fixture();
+  const controls = [nodes.custom, nodes.picker, ...nodes.palette.children];
+  open(11);
+  color("123abc");
+  confirm();
+  assert.ok(controls.every(control => control.disabled));
+  calls[0].reply(false);
+  await flush();
+  assert.ok(controls.every(control => !control.disabled));
+  assert.equal(nodes.custom.value, "123abc");
+  color("fedcba");
+  confirm();
+  assert.deepEqual(calls[1].body, { session: 11, r: 254, g: 220, b: 186 });
+  send("closeColorUI");
+  open(12);
+  assert.ok(controls.every(control => !control.disabled));
+  calls[1].reply();
+  await flush();
+  assert.ok(!nodes.paint.hidden && !nodes.confirm.disabled);
+});
+
 test("invalid hex never posts and a pending confirmation sends one RGB request", async () => {
   const { calls, nodes, open, confirm, color, escape } = await fixture();
   open(13);

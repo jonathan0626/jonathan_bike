@@ -57,24 +57,27 @@ function closePicker() {
   paint.hidden = true;
 }
 
+function setPending(pending) {
+  selection.pending = pending;
+  for (const control of [custom, picker, ...chips, byId("cancel")]) control.disabled = pending;
+  byId("confirm").disabled = pending || !custom.checkValidity();
+}
+
 async function submit(cancel) {
   const current = selection;
   if (!current || current.pending || (!cancel && !custom.checkValidity())) return;
   const { session } = current;
   const hex = picker.value;
   const [r, g, b] = hex.slice(1).match(/../g).map(s => parseInt(s, 16));
-  current.pending = true;
+  setPending(true);
   if (!cancel) latestConfirmation = current;
-  byId("confirm").disabled = byId("cancel").disabled = true;
   try {
     await post(cancel ? "closeUI" : "colorSelected", cancel ? { session } : { session, r, g, b });
     if (!cancel && latestConfirmation === current) lastPaint = hex;
     if (selection === current) closePicker();
   } catch {
     if (selection !== current) return;
-    current.pending = false;
-    byId("confirm").disabled = !custom.checkValidity();
-    byId("cancel").disabled = false;
+    setPending(false);
     notice.textContent = "載具沒有回應，請重試或按 Esc 取消。";
     notice.hidden = false;
   }
@@ -105,10 +108,11 @@ function displayWear(value, max) {
 window.addEventListener("message", ({ data }) => {
   switch (data?.action) {
     case "openColorUI":
-      if (data.session == null) return;
-      selection = { session: data.session, pending: false };
+      // A ready acknowledgement can replay the current session during input or submission.
+      if (data.session == null || data.session === selection?.session) return;
+      selection = { session: data.session };
       byId("model").textContent = data.label || "隨身載具";
-      byId("cancel").disabled = false;
+      setPending(false);
       showPaint(lastPaint);
       paint.hidden = false;
       byId("confirm").focus();
