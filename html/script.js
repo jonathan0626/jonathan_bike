@@ -88,7 +88,7 @@ picker.oninput = () => showPaint(picker.value);
 byId("cancel").onclick = () => submit(true);
 paint.onsubmit = event => { event.preventDefault(); submit(false); };
 document.addEventListener("keydown", event => {
-  if (selection && event.key === "Escape") {
+  if (selection && event.key === "Escape" && !event.repeat && !event.isComposing) {
     event.preventDefault();
     submit(true);
   }
@@ -129,5 +129,12 @@ window.addEventListener("message", ({ data }) => {
   }
 });
 
-// Ask the client to restore focus or the current meter after a UI reload.
-if (typeof GetParentResourceName === "function") post("ready", {}).catch(() => {});
+// A web view can start before the client has bound the ready callback.
+// Only retry the read, and stop as soon as Lua delivers a live screen.
+function ready(retries = 3) {
+  if (selection || !ride.hidden) return;
+  post("ready", {}).catch(() => {
+    if (retries) setTimeout(() => ready(retries - 1), 500);
+  });
+}
+if (typeof GetParentResourceName === "function") ready();
