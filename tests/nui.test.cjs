@@ -8,7 +8,7 @@ const html = readFileSync(join(__dirname, "../html/index.html"), "utf8");
 const script = readFileSync(join(__dirname, "../html/script.js"), "utf8");
 const flush = () => new Promise(resolve => setImmediate(resolve));
 
-async function fixture() {
+async function fixture(readyOk = true) {
   const nodes = {}, events = {}, calls = [], timers = new Set();
   const listen = (name, fn) => { events[name] = fn; };
   const document = { addEventListener: listen, getElementById: id => nodes[id], createElement: element };
@@ -44,9 +44,9 @@ async function fixture() {
   assert.equal(ready.url, "https://test_resource/ready");
   assert.equal(ready.method, "POST");
   assert.deepEqual(ready.body, {});
-  ready.reply();
+  ready.reply(readyOk);
   await flush();
-  assert.equal(timers.size, 0);
+  assert.equal(timers.size, readyOk ? 0 : 1);
 
   const send = (action, data = {}) => events.message({ data: { action, ...data } });
   return {
@@ -58,13 +58,34 @@ async function fixture() {
       nodes.paint.onsubmit({ preventDefault() { prevented = true; } });
       assert.ok(prevented);
     },
-    escape() {
+    escape(extra = {}) {
       let prevented = false;
-      events.keydown({ key: "Escape", preventDefault() { prevented = true; } });
+      events.keydown({ key: "Escape", ...extra, preventDefault() { prevented = true; } });
       return prevented;
     },
   };
 }
+
+test("startup retries only the ready handshake and stops after a live view", async () => {
+  const { timers, calls, open, color, nodes, escape } = await fixture(false);
+  function fire() {
+    const [fn] = timers;
+    timers.delete(fn);
+    fn();
+  }
+  fire();
+  assert.equal(calls[0].url, "https://test_resource/ready");
+  calls[0].reply(false);
+  await flush();
+  open(12);
+  color("#abcdef");
+  fire();
+  assert.equal(escape({ repeat: true }), false);
+  assert.equal(escape({ isComposing: true }), false);
+  assert.equal(calls.length, 1);
+  assert.equal(nodes.custom.value, "#abcdef");
+  assert.equal(timers.size, 0);
+});
 
 test("picker restores focus and synchronizes presets, color input and custom hex", async () => {
   const { nodes, document, open } = await fixture();
